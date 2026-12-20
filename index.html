@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pattern Assignment</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="container">
+    <h1>JavaScript Pattern Assignment</h1>
+    <p class="subtitle">Output of all 10 loop-based pattern functions.</p>
+    <div id="patterns-output" class="grid"></div>
+  </main>
+
+  <script src="patterns.js"></script>
+  <script>
+    const tasks = [
+      { title: "1. Square (n = 5)", output: printSquare(5) },
+      { title: "2. Triangle (n = 5)", output: printTriangle(5) },
+      { title: "3. Inverted Triangle (n = 5)", output: printInvertedTriangle(5) },
+      { title: "4. Pyramid (n = 5)", output: printPyramid(5) },
+      { title: "5. Diamond (n = 5)", output: printDiamond(5) },
+      { title: "6. Number Pyramid (n = 4)", output: printNumberPyramid(4) },
+      { title: "7. Pascal's Triangle (n = 5)", output: printPascalsTriangle(5) },
+      { title: "8. Hollow Square (n = 5)", output: printHollowSquare(5) },
+      { title: "9. Hourglass (n = 4)", output: printHourglass(4) },
+      { title: "10. Zig-Zag (n = 9)", output: printZigZag(9) }
+    ];
+
+    const container = document.getElementById("patterns-output");
+    for (let i = 0; i < tasks.length; i++) {
+      const card = document.createElement("section");
+      card.className = "card";
+
+      const heading = document.createElement("h2");
+      heading.textContent = tasks[i].title;
+
+      const pre = document.createElement("pre");
+      pre.className = "pattern-box";
+      pre.textContent = tasks[i].output;
+
+      card.appendChild(heading);
+      card.appendChild(pre);
+      container.appendChild(card);
+    }
+  </script>
+</body>
+</html>
